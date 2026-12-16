@@ -2,16 +2,42 @@ import { addedMaps, currentMap, maxPlayers, maxCars, title, visibility, descript
 import { beamProcess, restartBeam } from "../utils/beam.js";
 import { updateLineSync, broadcast } from "../utils/utils.js";
 
-const defaultMaps = ["gridmap_v2", "johnson_valley", "automation_test_track", "east_coast_usa", "hirochi_raceway", "italy", "jungle_rock_island", "Industrial", "small_island", "smallgrid", "Utah", "west_coast_usa", "driver_training", "derby"];
+// const defaultMaps = ["gridmap_v2", "johnson_valley", "automation_test_track", "east_coast_usa", "hirochi_raceway", "italy", "jungle_rock_island", "Industrial", "small_island", "smallgrid", "Utah", "west_coast_usa", "driver_training", "derby"];
+const defaultMaps = [
+    "automation_test_track", 
+    "autotest", 
+    "Cliff", 
+    "derby", 
+    "driver_training", 
+    "east_coast_usa", 
+    "garage_v2", 
+    "glow_city", 
+    "gridmap_v2", 
+    "hirochi_raceway", 
+    "Industrial", 
+    "italy", 
+    "johnson_valley", 
+    "jungle_rock_island", 
+    "showroom_v2_lighting_simple", 
+    "showroom_v2",
+    "small_island",
+    "smallgrid",
+    "snowy_mountain",
+    "template",
+    "Utah",
+    "west_coast_usa"
+]
 let playerData = [];
 let version = 1;
+
+let gameData = {};
 
 export function playerPosition(req, res) {
     const { points } = req.body;
     // console.log(`Points: ${JSON.stringify(points)}`);
     playerData = points;
 
-    broadcast({playerData: playerData, version: version});
+    broadcast({from: "server", playerData: playerData, version: version});
 
     res.status(200).send('Position received');
 }
@@ -23,6 +49,7 @@ export function getPlayerPosition(req, res) {
 
 export function map(req, res) {
     res.json({maps: defaultMaps.concat(addedMaps)});
+    res.status(200).end();
 }
 
 export function currentSetup(req, res) {
@@ -119,4 +146,25 @@ export function updateSettings(req, res) {
             return res.status(500).end();
         }
     });
+}
+
+export function restartBeamCall(req, res) {
+    if (beamProcess) {
+        console.log("Killing existing process...");
+        beamProcess.kill();
+    }
+
+    console.log("Starting new process...");
+    restartBeam();
+
+    beamProcess.stdout.on('data', (data) => {
+        console.log(`${data}`);
+        return res.status(200).end();
+    });
+
+    beamProcess.stderr.on('data', (data) => {
+        console.error(`Error: ${data}`);
+    });
+
+    version++;
 }
