@@ -9,3 +9,8 @@ Dockerfile
 docker-compose.yml
 .dockerignore
 .env
+config
+Roads
+beammp
+front-end.js
+.vscode
