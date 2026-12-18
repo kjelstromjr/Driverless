@@ -5,8 +5,8 @@ services:
     pull_policy: missing
     container_name: driverless
     ports:
-      - "80:80"           # Web interface (adjust if you change PORT in main.js)
-      - "30814:30814/tcp"     # BeamMP server port
+      - "3000:3000"             # Web interface (adjust if you change PORT in server.config.json)
+      - "30814:30814/tcp"   # BeamMP server port
       - "30814:30814/udp"     
     volumes:
         - ./Roads:/app/Roads

@@ -1,3 +1,6 @@
+package.path = package.path .. ";/usr/share/lua/5.3/?.lua"
+package.cpath = package.cpath .. ";/usr/lib/x86_64-linux-gnu/lua/5.3/?.so"
+
 -- Table to store vehicles and their player associations
 local vehicles = {}
 -- local updateInterval = 0.1  -- 100ms (0.1 seconds)
@@ -42,7 +45,7 @@ function sendPosition(points)
     -- print(points)
 
     local response, status = http.request({
-        url = "http://localhost:80/player-position",  -- Node.js endpoint
+        url = "http://localhost:3000/player-position",  -- Node.js endpoint
         method = "POST",
         headers = {
             ["Content-Type"] = "application/json",

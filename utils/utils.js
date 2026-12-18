@@ -92,6 +92,11 @@ export function broadcast(data) {
     });
 }
 
+export function recieved(data) {
+    console.log(`Broadcasting: ${data}`);
+    broadcast(data);
+}
+
 export function setSockerServer(server) {
     wss = server;
 }

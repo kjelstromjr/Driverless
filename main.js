@@ -10,7 +10,7 @@ const app = express();
 
 import { setupServer } from "./utils/setup.js";
 import { setup, __dirname } from "./utils/vars.js";
-import { setSockerServer } from "./utils/utils.js";
+import { setSockerServer, recieved } from "./utils/utils.js";
 
 import * as adminController from "./controllers/admin.js";
 import * as gameController from "./controllers/game.js";
@@ -40,9 +40,8 @@ const wss = new WebSocketServer({ server });
 
 wss.on("connection", (ws) => {
     console.log("Client connected for player positions");
+    ws.on("message", recieved);
 });
-
-
 
 setSockerServer(wss);
 
@@ -70,6 +69,7 @@ app.post("/maps", gameController.map);
 app.post("/current-setup", gameController.currentSetup);
 app.get("/current-map", gameController.getCurrentMap);
 app.post("/update-settings", gameController.updateSettings);
+app.post("/restart-beam", gameController.restartBeamCall);
 
 // Mods
 app.get("/mods", modsController.mods);

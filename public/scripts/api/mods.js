@@ -84,7 +84,7 @@ function getMods() {
                     </div>
                 </div>`;
 
-        document.getElementById("upload-content").innerHTML += html;
+        document.getElementById("popup-content").innerHTML += html;
     }).catch(err => {
         console.error(err);
         err("An Error Occurred While Loading Mod Data");
@@ -108,16 +108,11 @@ function changeMods() {
     }).then(res => {
         if (res.ok) {
             message("Mods updated successfully");
-            document.getElementById("upload-content").innerHTML = `
-            <div class="close" onclick="closePopups()">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                    <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
-                </svg>
-            </div>
+            document.getElementById("popup-content").innerHTML = `
             <h1>Upload Successfull</h1>
             <span>The server needs to be restarted before the mods can take effect.</span>
             <div class="horizontalGrid">
-                <button class="stopbutton" onclick="restart()">Restart</button>
+                <button class="stopbutton" onclick="restartBeam()">Restart</button>
             </div>
             `;
         } else {
