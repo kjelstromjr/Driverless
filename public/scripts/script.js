@@ -54,7 +54,9 @@ for (let i = 0; i < menuItems.length; i++) {
     let name = menuItems[i].getElementsByTagName("span")[0].textContent.toLowerCase();
 
     if (name === w) {
-        openPopup(name, menuItems[i]);
+        window.setTimeout(() => {
+            openPopup(name, menuItems[i]);
+        }, 100);
     }
 }
 

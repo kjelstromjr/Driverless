@@ -256,7 +256,9 @@ function getMaps() {
             }
         }
 
-        document.getElementById("maps").innerHTML = html;
+        if (document.getElementById("maps")) {
+            document.getElementById("maps").innerHTML = html;
+        }
     }).catch(err => {
         console.error(err);
         err("An Error Occurred While Loading Data");
