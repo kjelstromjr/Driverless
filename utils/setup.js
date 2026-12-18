@@ -31,10 +31,13 @@ function checkStructure() { // Finish for /config and /Roads
         }
     }
 
-    if (!fs.existsSync("./beammp/BeamMP-Server.ubuntu.22.04.x86_64")) {
-        fs.copyFileSync("./beammp-src/BeamMP-Server.ubuntu.22.04.x86_64", "./beammp/BeamMP-Server.ubuntu.22.04.x86_64");
-        console.log("Copied beammp executable");
-    }
+    // DEPRECIATED: uncomment this block if you don't want the beammp executable to be updated when the source file updates
+    // if (!fs.existsSync("./beammp/BeamMP-Server.ubuntu.22.04.x86_64")) {
+    //     fs.copyFileSync("./beammp-src/BeamMP-Server.ubuntu.22.04.x86_64", "./beammp/BeamMP-Server.ubuntu.22.04.x86_64");
+    //     console.log("Copied beammp executable");
+    // }
+
+    fs.copyFileSync("./beammp-src/BeamMP-Server.ubuntu.22.04.x86_64", "./beammp/BeamMP-Server.ubuntu.22.04.x86_64");
 
     let configFiles = fs.readdirSync("./config-src");
 
@@ -62,11 +65,12 @@ function ensurePluginFile() {
     console.log("Created /beammp/Resources/Server/DriverlessPlugin");
   }
 
+  // DEPRECAITED: uncomment this line if you don't want the lua plugin file to be updated
   // If the file is already in the directory, stop
-  if (fs.existsSync(destFile)) {
-    // console.log("Lua file already exists in DriverlessPlugin. Nothing to do.");
-    return;
-  }
+//   if (fs.existsSync(destFile)) {
+//     // console.log("Lua file already exists in DriverlessPlugin. Nothing to do.");
+//     return;
+//   }
 
   // Ensure source file exists
   if (!fs.existsSync(sourceFile)) {
@@ -86,7 +90,7 @@ function ensurePluginFile() {
             throw err;
         }
     }
-    console.log("Lua file moved");
+    // console.log("Lua file moved");
   } catch (err) {
     console.error("Error moving file:", err);
   }

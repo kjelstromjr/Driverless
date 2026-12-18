@@ -23,6 +23,8 @@ let wakeLocked = true;
 
 let reloadOnUpdate = true;
 
+let default_window = "";
+
 let version = 0;
 
 let currentAllowed;
@@ -45,6 +47,17 @@ getSetup();
 
 allowed();
 
+let menuItems = document.getElementsByClassName("menu-item");
+let w = localStorage.getItem("defaultWindow");
+
+for (let i = 0; i < menuItems.length; i++) {
+    let name = menuItems[i].getElementsByTagName("span")[0].textContent.toLowerCase();
+
+    if (name === w) {
+        openPopup(name, menuItems[i]);
+    }
+}
+
 const isSecure = window.location.protocol === 'https:';
 let socket;
 
@@ -62,7 +75,7 @@ socket.onmessage = (event) => {
     let json = JSON.parse(event.data);
     playerData = json.playerData;
 
-    if (json.version !== version) {
+    if (json.from === "server" && json.version !== version) {
         if (version < 1) {
             version = json.version;
         } else {
@@ -86,40 +99,12 @@ if (!debug) {
     // }, 100);
 }
 
-if (localStorage.getItem("color") === null) {
-    document.getElementById("color").value = "#3131e3";
-} else {
-    document.getElementById("color").value = localStorage.getItem("color");
-    actionColor = localStorage.getItem("color");
-    document.documentElement.style.setProperty("--action-hover", decreaseHexColor(localStorage.getItem("color"), 10, 10, 54));
-}
-
 // Re-request wake lock when the page becomes visible again
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     requestWakeLock();
   }
 });
-
-if ((localStorage.getItem("sleep") === "true" || localStorage.getItem("sleep") === null) && ('wakeLock' in navigator)) {
-    document.getElementById("sleep").checked = true;
-    wakeLocked = true;
-    requestWakeLock();
-} else if (!('wakeLock' in navigator)) {
-    document.getElementById("sleep").disabled = true;
-    document.getElementById("sleep").checked = false;
-} else {
-    document.getElementById("sleep").checked = false;
-    wakeLocked = false;
-}
-
-if (localStorage.getItem("reloadOnUpdate") === "true" || localStorage.getItem("reloadOnUpdate") === null) {
-    document.getElementById("reloadOnUpdate").checked = true;
-    reloadOnUpdate = true;
-} else {
-    document.getElementById("reloadOnUpdate").checked = false;
-    reloadOnUpdate = false;
-}
 
 document.addEventListener("keydown", function (e) {
     if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") {

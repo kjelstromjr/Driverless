@@ -409,7 +409,7 @@ input[type="file"]::-webkit-file-upload-button {
 
 #upload-page {
     position: absolute;
-    top: 0px;
+    top: 70px;
     left: 100%;
     transition: left 0.25s linear;
     padding-left: 5px;
@@ -417,7 +417,7 @@ input[type="file"]::-webkit-file-upload-button {
 
 #delete-page {
     position: absolute;
-    top: 0px;
+    top: 70px;
     left: 110%;
     transition: left 0.25s linear;
     padding-left: 5px;

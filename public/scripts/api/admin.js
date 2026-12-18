@@ -22,7 +22,8 @@ function checkAdmin() {
             message("Admin mode unlocked");
             sessionStorage.setItem("admin", true);
             allowed();
-            closePopups();
+            // closePopups();
+            document.getElementById("admin-popup").style.display = "none";
         } else {
             err("Incorrect");
         }
@@ -34,15 +35,20 @@ function checkAdmin() {
 
 function allowed() {
     if (sessionStorage.getItem("admin") === "true") {
-        let settings = document.getElementById("server-settings").children;
+        try {
+            let settings = document.getElementById("server-settings").children;
 
-        for (let i = 0; i < settings.length; i++) {
-            settings[i].style.display = "flex";
+            for (let i = 0; i < settings.length; i++) {
+                settings[i].style.display = "flex";
+            }
+
+            document.getElementById("offsetButton").style.setProperty("display", "flex", "important")
+        } catch (e) {
+
         }
 
         document.getElementById("mods").style.display = "flex";
-        document.getElementById("adminSettingsPopupButton").style.display = "flex";
-        document.getElementById("offsetButton").style.setProperty("display", "flex", "important")
+        document.getElementById("admin-menu-item").style.display = "flex";
     }
 
     fetch(window.location.origin + "/allowed", {
@@ -66,7 +72,11 @@ function allowed() {
         }
 
         for (let i = 0; i < allowed.length; i++) {
-            document.getElementById(allowed[i]).style.display = "flex";
+            try {
+                document.getElementById(allowed[i]).style.display = "flex";
+            } catch (e) {
+                
+            }
             document.getElementById(allowed[i] + "Switch").checked = true;
         }
 

@@ -102,3 +102,13 @@ function changeReload() {
 
     localStorage.setItem("reloadOnUpdate", reloadOnUpdate);
 }
+
+function defaultWindow(window) {
+    default_window = window;
+
+    localStorage.setItem("defaultWindow", default_window);
+}
+
+function rangeConversion(input, rangeAa, rangeAb, rangeBc, rangeBd) {
+    return rangeBc + ((input - rangeAa) * (rangeBd - rangeBc)) / (rangeAb - rangeAa);
+}

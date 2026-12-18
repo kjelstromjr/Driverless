@@ -2,7 +2,7 @@ let uploading = false;
 
 function restart() {
     window.clearInterval(dataGetter);
-    closePopups();
+    //closePopups();
     restarting();
 
     let data = {
@@ -42,6 +42,29 @@ function restart() {
     // window.setTimeout(() => {
     //     window.location.reload();
     // }, 1000);
+}
+
+function restartBeam() {
+    window.clearInterval(dataGetter);
+    restarting();
+
+    fetch(window.location.origin + "/restart-beam", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json; charset=UTF-8",
+            "Origin": window.location.origin + ""
+        }
+    }).then(res => {
+        if (res.ok) {
+            window.location.reload();
+        } else {
+            err("Could not Restart");
+            console.error("Could Not Restart");
+        }
+    }).catch(err => {
+        console.error(err);
+        err("An Error Occurred While Loading Data");
+    });
 }
 
 function uploadFile(formData) {
@@ -87,7 +110,7 @@ async function upload() {
     const file = fileInput.files[0];
 
     if (file) {
-        document.getElementById("upload-content").innerHTML = `<div class="container">
+        document.getElementById("popup-content").innerHTML = `<div class="container">
                 <div class="dot"></div>
                 <div class="dot"></div>
                 <div class="dot"></div>
@@ -132,7 +155,7 @@ async function upload() {
             const response = await uploadFile(formData);
 
             if (!response.ok) {
-                document.getElementById("upload-content").innerHTML = `
+                document.getElementById("popup-content").innerHTML = `
                 <div class="close" onclick="closePopups()">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
                         <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
@@ -140,16 +163,11 @@ async function upload() {
                 </div>
                 <h1>Upload Failed</h1>`;
             } else {
-                document.getElementById("upload-content").innerHTML = `
-                <div class="close" onclick="closePopups()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                        <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
-                    </svg>
-                </div>
+                document.getElementById("popup-content").innerHTML = `
                 <h1>Upload Successfull</h1>
                 <span>The server needs to be restarted before the mods can take effect.</span>
                 <div class="horizontalGrid">
-                    <button class="stopbutton" onclick="restart()">Restart</button>
+                    <button class="stopbutton" onclick="restartBeam()">Restart</button>
                 </div>
                 `;
             }
@@ -239,13 +257,13 @@ function getMaps() {
         }
 
         document.getElementById("maps").innerHTML = html;
-
-        getMods();
     }).catch(err => {
         console.error(err);
         err("An Error Occurred While Loading Data");
     });
 }
+
+let offset = false;
 
 function getSetup() {
     fetch(window.location.origin + "/current-setup", {
@@ -267,23 +285,28 @@ function getSetup() {
         maxCars = json.maxCars;
         mapOffset = json.mapOffset;
 
-        document.getElementById("players").value = maxPlayers;
-        document.getElementById("cars").value = maxCars;
+        try {
+            document.getElementById("players").value = maxPlayers;
+            document.getElementById("cars").value = maxCars;
 
-        document.getElementById("serverName").value = json.name;
+            document.getElementById("serverName").value = json.name;
 
-        document.getElementById("serverDescription").value = json.description;
+            document.getElementById("serverDescription").value = json.description;
 
-        if (json.visibility === "true" || json.visibility === true) {
-            document.getElementById("visibility-options").value = "private";
-        } else {
-            document.getElementById("visibility-options").value = "public";
+            if (json.visibility === "true" || json.visibility === true) {
+                document.getElementById("visibility-options").value = "private";
+            } else {
+                document.getElementById("visibility-options").value = "public";
+            }
+        } catch (e) {
+            
         }
-
-        if (mapOffset !== undefined) {
+ 
+        if (mapOffset !== undefined && !offset) {
             fx = mapOffset.x;
             fy = mapOffset.y;
             scale = mapOffset.scale;
+            offset = true;
         }
 
         getMaps();

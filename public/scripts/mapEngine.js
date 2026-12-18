@@ -111,7 +111,7 @@ function worldToScreen(x, y) {
     return [newX, newY];
 }
 
-document.addEventListener("wheel", wheel, {passive: false});
+document.getElementById("canvas").addEventListener("wheel", wheel, {passive: false});
 
 onmousemove = function(e) {
     preMouseX = mouseX;
@@ -144,14 +144,22 @@ onmousemove = function(e) {
     }
 }
 
-onmousedown = function(e) {
+document.getElementById("canvas").addEventListener("mousedown", () => {
     mouseDown = true;
     moving = false;
+});
+
+document.getElementById("canvas").addEventListener("mouseup", () => {
+    mouseDown = false;
+    moving = false;
+});
+
+onmousedown = function(e) {
+    
 }
 
 onmouseup = function(e) {
-    mouseDown = false;
-    moving = false;
+    
 }
 
 onclick = function(e) {

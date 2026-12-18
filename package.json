@@ -4,7 +4,7 @@
   "description": "UI and mod manager for BeamMP",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -22,7 +22,9 @@
     "connect-livereload": "^0.6.1",
     "express": "^4.21.1",
     "express-fileupload": "^1.5.1",
+    "jest": "^30.3.0",
     "livereload": "^0.10.3",
+    "supertest": "^7.2.2",
     "yauzl": "^3.2.0"
   },
   "type": "module"
